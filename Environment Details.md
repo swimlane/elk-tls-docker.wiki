@@ -1,6 +1,5 @@
 # Environment Details
 
-
 Below is a map of common services and their IPs/Ports created by this docker-compose project:
 
 |Service      |Protocol    | IP Address | Port(s)   |
