@@ -40,7 +40,7 @@ This is the name of the `Elastic` user account that you have defined.  You can l
 
 ### ELASTIC_PASSWORD
 
-The password you want to use for the `elastic` user.  By default this password will be used for all services, and this is completely fine for playing around and trying it out.  If you are planning on using this in production, then please see notes about [CERTIFICATES](Certificates.md).
+The password you want to use for the `elastic` user.  By default this password will be used for all services, and this is completely fine for playing around and trying it out.  If you are planning on using this in production, then please see notes about [CERTIFICATES](Certificates).
 
 ### ELASTICSEARCH_HEAP
 

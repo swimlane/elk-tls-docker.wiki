@@ -6,8 +6,6 @@ There are several folders in the root of this repository and I will explain each
 
 The initial directory structure will look like the following:
 
-
-
 ```
 📦elk-tls-docker
  ┣ 📂bin
@@ -53,7 +51,7 @@ The initial directory structure will look like the following:
 
 Within each folder named after an Elastic service there is a provided `Dockerfile`.  This file is used (and directly pointed to this file) in the `docker-compose.yml` file.  By default this file contains only a reference to the specific elasticsearch version you specified in the `.env` file you created.
 
-> Please see the [Environment Variables](Environment%20Variables.md) page for details about `.env` settings.
+> Please see the [Environment Variables](Environment%20Variables) page for details about `.env` settings.
 
 # elasticsearch
 
