@@ -57,10 +57,12 @@ Within each folder named after an Elastic service there is a provided `Dockerfil
 
 The `elasticsearch` folder contains the following:
 
+```
 ┣ 📂elasticsearch
  ┃ ┣ 📂config
  ┃ ┃ ┗ 📜elasticsearch.yml
  ┃ ┗ 📜Dockerfile
+```
 
 Within the `config` folder there is one configuration file named `elasticsearch.yml`.  This file is where all your elasticsearch configuration properties will be set within the container itself.  
 
@@ -72,10 +74,12 @@ The main settings that are enabled are `xpack.security` settings like enabling i
 
 The `filebeat` folder contains the following:
 
+```
 ┣ 📂filebeat
  ┃ ┣ 📂config
  ┃ ┃ ┗ 📜filebeat.yml
  ┃ ┗ 📜Dockerfile
+```
 
 Within the `config` folder there is one configuration file named `filebeat.yml`.  This file is where all your filebeat configuration properties will be set within the container itself.  
 
@@ -95,10 +99,12 @@ I am setting this input as enabled to true, setting the max size, and specifying
 
 The `kibana` folder contains the following:
 
+```
 ┣ 📂kibana
  ┃ ┣ 📂config
  ┃ ┃ ┗ 📜kibana.yml
  ┃ ┗ 📜Dockerfile
+```
 
 Within the `kibana/config` folder is another configuration file called `kibana.yml`.  This file, just like all the other files, contains configuration options for the `kibana` service.
 
@@ -113,12 +119,14 @@ Finally, in order to use certain features in Kibana like their `Security` servic
 
 The `logstash` folder contains the following:
 
+```
 ┣ 📂logstash
  ┃ ┣ 📂config
  ┃ ┃ ┗ 📜logstash.yml
  ┃ ┣ 📂pipeline
  ┃ ┃ ┗ 📜logstash.conf
  ┃ ┗ 📜Dockerfile
+```
 
 The `logtash` has additional settings that the previous services have not had.  We have two different configuration files:
 
@@ -156,10 +164,12 @@ output {
 
 The `packetbeat` folder contains the following:
 
+```
  ┣ 📂packetbeat
  ┃ ┣ 📂config
  ┃ ┃ ┗ 📜packetbeat.yml
  ┃ ┗ 📜Dockerfile
+```
 
 `packetbeat` is more complex because there are so many different configuration options but I tried to set the most common or at least enough of some examples that you would understand how it works.
 
@@ -178,6 +188,7 @@ By default this folder is empty but after you run the `docker-compose.setup.yml`
 
 The folder should look similar to this when done:
 
+```
 ┃ ┣ 📂ca
  ┃ ┃ ┣ 📜ca.crt
  ┃ ┃ ┗ 📜ca.key
@@ -194,6 +205,7 @@ The folder should look similar to this when done:
  ┃ ┣ 📜bundle.zip
  ┃ ┣ 📜ca.zip
  ┃ ┗ 📜elasticsearch.keystore
+```
 
 > The .zip files are really just an archive of the keys for your backup or whatever use you need
 
@@ -201,10 +213,12 @@ The folder should look similar to this when done:
 
 The `bin` folder contains scripts that help you configure and interact with the running containers.  These are mostly to add data and set different configuration options like your Index data mappings.  
 
- ┣ 📂bin
- ┃ ┣ 📜modify_index_mappings.py
- ┃ ┣ 📜send_data_to_filebeat.py
- ┃ ┗ 📜send_document_to_elasticsearch.py
+```
+┣ 📂bin
+┃ ┣ 📜modify_index_mappings.py
+┃ ┣ 📜send_data_to_filebeat.py
+┃ ┗ 📜send_document_to_elasticsearch.py
+```
 
 ## setup
 
