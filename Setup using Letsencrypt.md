@@ -17,6 +17,10 @@ In order to use LetsEncrypt certificates for `elk-tls-docker` you must have the 
     * CNAME record created for subdomain configuration
 * A Ubunutu or other host system that can run docker and docker-compose
 
+## Walkthrough
+
+You can find a detailed example walkthrough [here](Letsencrypt%20Walkthrough).
+
 ## .env variable setup
 
 Within your `.env` file you need to set `STAGING` to `false`.  You can find more information about the `.env` here: [Environment Variables](Environment%20Variables)
@@ -34,45 +38,17 @@ EMAIL=email@email.com
 TIMEZONE=America/Chicago
 ```
 
-## Run docker-compose
+## Running elk-tls-docker
 
-Once you have your `.env` file setup properly we must first run the following command.  This is a different order than the self-signed certiticate generation that you have already used previously.  Please follow the process below to setup certificates properly.
+There are a few steps that must be taken in order to get LetsEncrypt certificates working and pointing to your domain.  Below is the list of these steps:
 
-```bash
-docker-compose -f docker-compose.production.yml up
-```
+> **NOTE**: A detailed example walkthrough of the steps below can be found [here](Letsencrypt%20Walkthrough).
 
-You will start to see docker downloading the the images (if not already downloaded previously) and you should see output from `swag`.  This output will indicate if `swag` was able to successfully generate LetsEncrypt certificates or not.  This is critical before more moving forward.
-
-You can also tell if it was successful since they will be located in the following directory:
-
-```bash
-ls -al ./swag/keys
-```
-
-If you have `./swag/keys/cert.crt` and `./swag/keys/cert.key` then it is setup correctly.
-
-Go ahead and run `docker-compose down` to stop all containers running.  You can verify this by running `docker ps` and no containers should be active/running.
-
-## Generating Certificates for elk-tls-docker
-
-Now that you have these certificates (e.g. certificate authority / root certificates) we then must run the following command to generate all the necessary certificates:
-
-> NOTE: Make sure you .env has STAGING set to false
-
-```bash
-docker-compose -f docker-compose.setup.yml run --rm certs
-```
-
-This will generate the appropriate certificates for all running services.  You should see [these](Structure#secrets) files in your `secrets` folder.
-
-## Running
-
-Now that you have the correct certificates, we can now run `elk-tls-docker` and access it via our subdomain.
-
-```bash
-docker-compose -f docker-compose.production.yml up -d
-```
+1. Run `docker-compose -f docker-compose.setup.yml run --rm certs` [Example](Letsencrypt%20Walkthrough#step-1)
+2. Run `docker-compose -f docker-compose.production.yml up` [Example](Letsencrypt%20Walkthrough#step-2)
+3. Run `docker-compose down` or press `ctrl + x/c` [Example](Letsencrypt%20Walkthrough#step-3)
+4. Run `docker-compose -f docker-compose.setup.yml run --rm certs` (again) [Example](Letsencrypt%20Walkthrough#step-4)
+5. Run `docker-compose -f docker-compose.production.yml up -d` (again) [Example](Letsencrypt%20Walkthrough#step-5)
 
 ## Access
 
