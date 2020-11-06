@@ -8,6 +8,12 @@ As an example you can use the provided Python script to create a new (or modify 
 
 * [Modify Elasticsearch Index Field Mappings](https://github.com/swimlane/elk-tls-docker/blob/master/bin/modify_index_mappings.py)
 
+### Create New Superuser
+
+As an example you can use the provided Python script to create a new `superuser` within all services of `elk-tls-docker`. Access the script here to create a new `superuser` account:
+
+* [Create New Superuser](https://github.com/swimlane/elk-tls-docker/blob/master/bin/create_new_superuser.py)
+
 ### Loading pre-packaged rules
 
 To access or load elastic's pre-packaged signals (detection rules) you can run the following after creating the default space above. This script can be found here: 
