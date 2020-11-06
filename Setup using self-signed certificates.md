@@ -45,7 +45,7 @@ For more information about generating passwords and certificates, please see our
 Now that you have the correct certificates, we can now run `elk-tls-docker` and access it via our localhost.
 
 ```bash
-docker-compose -f docker-compose.yml up -d
+docker-compose up -d
 ```
 
 ## Access
