@@ -50,13 +50,7 @@ The following are optional steps and have not been fully tested but definitely s
 
 ## Set Passwords for all users
 
-> Probably best to use the same password for all users when in a demo enviornment only
-
-```
-bin/elasticsearch-setup-passwords interactive
-```
-
-We are still in the container....
+> Probably best to use the same password for all users when in a demo enviornment only but you can find more information about setting passwords [here](Setting%20Passwords).
 
 ## Get PEM for Kibana
 

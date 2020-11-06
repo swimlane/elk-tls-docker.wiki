@@ -39,7 +39,7 @@ TIMEZONE=America/Chicago
 Once you have your `.env` file setup properly we must first run the following command.  This is a different order than the self-signed certiticate generation that you have already used previously.  Please follow the process below to setup certificates properly.
 
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose.override.yml up
+docker-compose -f docker-compose.production.yml -f docker-compose.override.yml up
 ```
 
 You will start to see docker downloading the the images (if not already downloaded previously) and you should see output from `swag`.  This output will indicate if `swag` was able to successfully generate LetsEncrypt certificates or not.  This is critical before more moving forward.
@@ -71,7 +71,7 @@ This will generate the appropriate certificates for all running services.  You s
 Now that you have the correct certificates, we can now run `elk-tls-docker` and access it via our subdomain.
 
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose.override.yml up -d
+docker-compose -f docker-compose.production.yml -f docker-compose.override.yml up -d
 ```
 
 ## Access
