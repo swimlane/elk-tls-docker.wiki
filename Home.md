@@ -7,6 +7,7 @@ Welcome to our documentation for the `elk-tls-docker` project.  Here you will fi
 * [Enabling Features](Enabling%20Features)
 * [Environment Variables](Environment%20Variables)
 * [Manually Generating Certificates](Certificates)
+* [Setup using Letsencrypt](Setup%20using%20Letsencrypt)
 * [Common Issues](Common%20Issues)
 
 As always, feedback, additions, and edits are always welcome.  Please submit a pull request or create an issue in this repository.

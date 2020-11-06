@@ -31,3 +31,17 @@ PUT .security-7/_settings
     }
 }
 ```
+
+## Upgrading
+
+When upgrading you need to ensure that you remove all previous images and containers as well as prune network and volumes on your system or you may run into a incompatiability issues between images.  To do this you can run the following commands:
+
+> Note: This remove all containers, networks, and volumes already defined on the intended system
+
+```shell
+docker-compose system prune --all
+docker-compose system prune --volumes
+```
+
+At this point you can go through our README again and start it back up
+

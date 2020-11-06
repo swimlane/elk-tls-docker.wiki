@@ -26,6 +26,18 @@ LOGSTASH_DIR=/usr/share/logstash
 KIBANA_DIR=/usr/share/kibana
 PACKETBEAT_DIR=/usr/share/packetbeat
 FILEBEAT_DIR=/usr/share/filebeat
+
+# Letsencrypt certificates
+## Setting STAGING to true means it will generate self-signed certificates
+## Setting STAGING to false means it will generate letsencrypt certificates
+# STAGING=false
+STAGING=true
+
+# swag Configuration
+DOMAIN=mydomain.com
+SUBDOMAIN=kibana
+EMAIL=email@email.com
+TIMEZONE=America/Chicago
 ```
 
 Below are details about what each variable means in the context of this project:
@@ -77,3 +89,24 @@ This really doesn't matter, but it's the length that the certificate will expire
 ### DIRECTORY VARIABLES
 
 The additional variables are where certificates, configuration files, etc. will be copied to inside of each services container.  These can be changed but probably best to leave these as default.
+
+### STAGING
+
+The STAGING variable when set to `true` will generate self-signed certificates
+Setting STAGING to `false` means it will generate letsencrypt certificates
+
+### DOMAIN
+
+This is the root domain in which you want to access `elk-tls-docker` from.
+
+### SUBDOMAIN
+
+This is the subdomain in which you want to access your Kibana instance.  Example is `https://kibana.domain.com`
+
+### EMAIL
+
+This is the email address in which any errors will be sent regarding LetsEncrypt and the swag container
+
+### TIMEZONE
+
+The timezone that is used by swag.
