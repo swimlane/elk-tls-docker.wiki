@@ -30,7 +30,7 @@ docker-compose -f docker-compose.yml up -d
 
 You should now be able to access Kibana at your domain by going to your browser and entering:
 
-> NOTE: You may run into certificate issues by modern browsers like Chrome.  Please see [this section](./Common%20Issues.md#browser-access) if you run into issues:
+> NOTE: You may run into certificate issues by modern browsers like Chrome.  Please see [this section](Common%20Issues#browser-access) if you run into issues:
 
 ```bash
 https://localhost:5601

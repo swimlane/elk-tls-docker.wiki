@@ -64,7 +64,7 @@ Now that you have these certificates (e.g. certificate authority / root certific
 docker-compose -f docker-compose.setup.yml run --rm certs
 ```
 
-This will generate the appropriate certificates for all running services.  You should see [these](./Structure.md#secrets) files in your `secrets` folder.
+This will generate the appropriate certificates for all running services.  You should see [these](Structure#secrets) files in your `secrets` folder.
 
 ## Running
 
