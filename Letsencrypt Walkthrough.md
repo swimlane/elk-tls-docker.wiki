@@ -27,51 +27,11 @@ If you are wanting to access Kibana via a subfolder or a subdomain then you must
 
 ### Subfolder
 
-If you are wanting to access Kibana at `https://lophi.us/kibana` then you will need to rename the [kibana.subfolder.conf.sample]() file to the name of your subfolder and remove the `.sample` from the filename. 
+If you are wanting to access Kibana at `https://lophi.us/notkibana` then specify the `SUBFOLDER` variable in your `.env` file (without the SUBDOMAIN variable)
 
-For example, if you wanted to have the folder name be `notkibana` then you would rename the sample configuration file to `notkibana.subfolder.conf`.  Additionally you will need to open the file and modify it to include your desired subfolder name.  Replace your `subfolder` name in the location of the `${REPLACE_ME}`.  It would look like the following:
+> You can see the sample subfolder conf file [here](https://github.com/swimlane/elk-tls-docker/blob/master/swag/nginx/proxy-confs/kibana.subfolder.conf.sample).
 
-```bash
-location ^~ /notkibana {
-    include /config/nginx/proxy.conf;
-    resolver 127.0.0.11 valid=30s;
-    set $upstream_app kibana;
-    set $upstream_port 5601;
-    set $upstream_proto http;
-    proxy_pass $upstream_proto://$upstream_app:$upstream_port;
-}
-```
-
-### Subdomain
-
-If you are wanting to access Kibana at `https://notkibana.lophi.us` then you will need to rename the [kibana.subdomain.conf.sample]() file to the name of your subdomain and remove the `.sample` from the filename. 
-
-For example, if you wanted to have the folder name be `notkibana` then you would rename the sample configuration file to `notkibana.subdomain.conf`.  Additionally you will need to open the file and modify it to include your desired subdomain name.  Replace your `subdomain` name in the location of the `${REPLACE_ME}`.  It would look like the following:
-
-```bash
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    server_name notkibana.*;
-    include /config/nginx/ssl.conf;
-    client_max_body_size 0;
-    location / {
-        include /config/nginx/proxy.conf;
-        resolver 127.0.0.11 valid=30s;
-        set $upstream_app kibana;
-        set $upstream_port 5601;
-        set $upstream_proto https;
-        proxy_pass $upstream_proto://$upstream_app:$upstream_port;
-    }
-}
-```
-
-
-## .env requirements
-
-In order to use letsencrypt for certificates, we must have a .env similar to the one below:
-
-> **NOTE**: Replace the `PROXY_CONF` with the path to your subdomain or subfolder conf file (see above).
+Your `.env` will look like the following:
 
 ```bash
 ELK_VERSION=7.9.2
@@ -99,8 +59,82 @@ STAGING=false
 
 # swag Configuration
 DOMAIN=lophi.us
-SUBDOMAIN=kibana
-#SUBFOLDER=kibana
+SUBFOLDER=notkibana
+# NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
+EMAIL=email@lophi.us
+TIMEZONE=America/Chicago
+```
+
+### Subdomain
+
+If you are wanting to access Kibana at `https://notkibana.lophi.us` then you will need to specify the `SUBDOMAIN` variable in your `.env` file.
+
+> You can see the sample subdomain conf file [here](https://github.com/swimlane/elk-tls-docker/blob/master/swag/nginx/proxy-confs/kibana.subdomain.conf.sample).
+
+```bash
+ELK_VERSION=7.9.2
+ELASTIC_USERNAME="elastic"
+ELASTIC_PASSWORD="some_password"
+
+# Configuration Variables
+ELASTICSEARCH_HEAP="2g"
+LOGSTASH_HEAP="1g"
+PACKETBEAT_HEAP="256m"
+FILEBEAT_HEAP="256m"
+XPACK_ENCRYPTION_KEY="somesuperlongstringlikethisoneMQBbtsynu4bV2uxLy"
+
+# Self signed TLS certificates
+CA_PASSWORD="some password"
+CA_DAYS=3650
+ELASTIC_DIR=/usr/share/elasticsearch
+LOGSTASH_DIR=/usr/share/logstash
+KIBANA_DIR=/usr/share/kibana
+PACKETBEAT_DIR=/usr/share/packetbeat
+FILEBEAT_DIR=/usr/share/filebeat
+
+# Letsencrypt certificates
+STAGING=false
+
+# swag Configuration
+DOMAIN=lophi.us
+SUBDOMAIN=notkibana
+# NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
+EMAIL=email@lophi.us
+TIMEZONE=America/Chicago
+```
+
+## .env requirements
+
+In order to use letsencrypt for certificates, we must have a .env similar to the one below:
+
+```bash
+ELK_VERSION=7.9.2
+ELASTIC_USERNAME="elastic"
+ELASTIC_PASSWORD="some_password"
+
+# Configuration Variables
+ELASTICSEARCH_HEAP="2g"
+LOGSTASH_HEAP="1g"
+PACKETBEAT_HEAP="256m"
+FILEBEAT_HEAP="256m"
+XPACK_ENCRYPTION_KEY="somesuperlongstringlikethisoneMQBbtsynu4bV2uxLy"
+
+# Self signed TLS certificates
+CA_PASSWORD="some password"
+CA_DAYS=3650
+ELASTIC_DIR=/usr/share/elasticsearch
+LOGSTASH_DIR=/usr/share/logstash
+KIBANA_DIR=/usr/share/kibana
+PACKETBEAT_DIR=/usr/share/packetbeat
+FILEBEAT_DIR=/usr/share/filebeat
+
+# Letsencrypt certificates
+STAGING=false
+
+# swag Configuration
+DOMAIN=lophi.us
+SUBDOMAIN=notkibana
+#SUBFOLDER=notkibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
 EMAIL=email@lophi.us
 TIMEZONE=America/Chicago
@@ -108,7 +142,7 @@ TIMEZONE=America/Chicago
 
 ## Running elk-tls-docker
 
-Once you have your `.env` file setup properly we must first run the following command.  This is a different order than the self-signed certiticate generation that you have already used previously.  Please follow the process below to setup certificates properly.
+**Once you have your `.env` file setup properly we must first run the following command.  This is a different order than the self-signed certiticate generation that you have already used previously.  Please follow the process below to setup certificates properly.**
 
 ### Step 1
 
@@ -198,3 +232,10 @@ Now that you have the correct certificates, we can now run `elk-tls-docker` and 
 ```bash
 docker-compose -f docker-compose.production.yml up -d
 ```
+
+## Step 6
+
+Visit your deployment of `elk-tls-docker` by visiting `https://notkibana.lophi.us` (or whatever your domain name is).
+
+> You may receive a `502 Bad Gateway` at first but in a few minutes once the Kibana container is fully started you should be redirected to the login page.
+
