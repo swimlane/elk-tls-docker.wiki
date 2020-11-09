@@ -8,7 +8,7 @@ Next, I need to add `A` and `CNAME` records within digitalocean.  Yours should l
 
 > **NOTE**: This may take several hours to propagate but it will eventually work
 
-Now we can ssh into our digitalocean droplet and begin deploying `elk-tls-docker`.
+Now we can ssh into our digitalocean droplet and begin deploying `elk-tls-docker`.  Please see our [deploying and running documentation](Deploying%20and%20Running) for more information.
 
 ## Environment Prerequisites
 
@@ -18,33 +18,60 @@ In order to run `elk-tls-docker` you will need a few pieces of software to be in
 * docker-compose
 * git
 
-First you should make sure your system is update to date and then you can install all the prerequisities by copying this and running it on your Ubuntu host:
+
+First you should make sure your system is update to date and then you can install all the prerequisities by [copying this and running it on your Ubuntu host](Deploying%20and%20Running#environment-prerequisites).
+
+## Configuring Access via Subfolder or Subdomain
+
+If you are wanting to access Kibana via a subfolder or a subdomain then you must do the following in one of the two provided sample configurations.
+
+### Subfolder
+
+If you are wanting to access Kibana at `https://lophi.us/kibana` then you will need to rename the [kibana.subfolder.conf.sample]() file to the name of your subfolder and remove the `.sample` from the filename. 
+
+For example, if you wanted to have the folder name be `notkibana` then you would rename the sample configuration file to `notkibana.subfolder.conf`.  Additionally you will need to open the file and modify it to include your desired subfolder name.  Replace your `subfolder` name in the location of the `${REPLACE_ME}`.  It would look like the following:
 
 ```bash
-# updating packages
-sudo apt-get update
-# removing old versions of docker
-sudo apt-get remove docker docker-engine docker.io containerd runc
-# allowing apt to update over HTTPS
-sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
-# add Docker's GPG key
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-# add repository to apt-get
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-
-# install docker
-sudo apt-get update
-sudo apt-get install docker-ce docker-ce-cli containerd.io
-
-# installing docker-compose
-sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-# apply executable permissions to the docker-compose binary
-sudo chmod +x /usr/local/bin/docker-compose
+location ^~ /notkibana {
+    include /config/nginx/proxy.conf;
+    resolver 127.0.0.11 valid=30s;
+    set $upstream_app kibana;
+    set $upstream_port 5601;
+    set $upstream_proto http;
+    proxy_pass $upstream_proto://$upstream_app:$upstream_port;
+}
 ```
+
+### Subdomain
+
+If you are wanting to access Kibana at `https://notkibana.lophi.us` then you will need to rename the [kibana.subdomain.conf.sample]() file to the name of your subdomain and remove the `.sample` from the filename. 
+
+For example, if you wanted to have the folder name be `notkibana` then you would rename the sample configuration file to `notkibana.subdomain.conf`.  Additionally you will need to open the file and modify it to include your desired subdomain name.  Replace your `subdomain` name in the location of the `${REPLACE_ME}`.  It would look like the following:
+
+```bash
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name notkibana.*;
+    include /config/nginx/ssl.conf;
+    client_max_body_size 0;
+    location / {
+        include /config/nginx/proxy.conf;
+        resolver 127.0.0.11 valid=30s;
+        set $upstream_app kibana;
+        set $upstream_port 5601;
+        set $upstream_proto https;
+        proxy_pass $upstream_proto://$upstream_app:$upstream_port;
+    }
+}
+```
+
 
 ## .env requirements
 
 In order to use letsencrypt for certificates, we must have a .env similar to the one below:
+
+> **NOTE**: Replace the `PROXY_CONF` with the path to your subdomain or subfolder conf file (see above).
 
 ```bash
 ELK_VERSION=7.9.2
@@ -73,6 +100,8 @@ STAGING=false
 # swag Configuration
 DOMAIN=lophi.us
 SUBDOMAIN=kibana
+#SUBFOLDER=kibana
+# NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
 EMAIL=email@lophi.us
 TIMEZONE=America/Chicago
 ```

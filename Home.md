@@ -3,6 +3,7 @@
 Welcome to our documentation for the `elk-tls-docker` project.  Here you will find detailed information to help you with understanding the different components of this project as well as the different settings involved.  Please see the page list below.  I recommend that you start by understanding the project structure:
 
 * [elk-tls-docker Project Layout](Structure)
+* [Deploying](Deploying%20and%20Running)
 * [Environment Details](Environment%20Details)
 * [Enabling Features](Enabling%20Features)
 * [Environment Variables](Environment%20Variables)
