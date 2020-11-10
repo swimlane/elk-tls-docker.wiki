@@ -27,7 +27,7 @@ If you are wanting to access Kibana via a subfolder or a subdomain then you must
 
 ### Subfolder
 
-If you are wanting to access Kibana at `https://lophi.us/notkibana` then specify the `SUBFOLDER` variable in your `.env` file (without the SUBDOMAIN variable)
+If you are wanting to access Kibana at `https://lophi.us/kibana` then specify the `SUBFOLDER` variable in your `.env` file (without the SUBDOMAIN variable)
 
 > You can see the sample subfolder conf file [here](https://github.com/swimlane/elk-tls-docker/blob/master/swag/nginx/proxy-confs/kibana.subfolder.conf.sample).
 
@@ -59,7 +59,7 @@ STAGING=false
 
 # swag Configuration
 DOMAIN=lophi.us
-SUBFOLDER=notkibana
+SUBFOLDER=kibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
 EMAIL=email@lophi.us
 TIMEZONE=America/Chicago
@@ -67,7 +67,7 @@ TIMEZONE=America/Chicago
 
 ### Subdomain
 
-If you are wanting to access Kibana at `https://notkibana.lophi.us` then you will need to specify the `SUBDOMAIN` variable in your `.env` file.
+If you are wanting to access Kibana at `https://kibana.lophi.us` then you will need to specify the `SUBDOMAIN` variable in your `.env` file.
 
 > You can see the sample subdomain conf file [here](https://github.com/swimlane/elk-tls-docker/blob/master/swag/nginx/proxy-confs/kibana.subdomain.conf.sample).
 
@@ -97,7 +97,7 @@ STAGING=false
 
 # swag Configuration
 DOMAIN=lophi.us
-SUBDOMAIN=notkibana
+SUBDOMAIN=kibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
 EMAIL=email@lophi.us
 TIMEZONE=America/Chicago
@@ -133,7 +133,7 @@ STAGING=false
 
 # swag Configuration
 DOMAIN=lophi.us
-SUBDOMAIN=notkibana
+SUBDOMAIN=kibana
 #SUBFOLDER=notkibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
 EMAIL=email@lophi.us
@@ -179,7 +179,7 @@ swag             | Saving debug log to /var/log/letsencrypt/letsencrypt.log
 swag             | Plugins selected: Authenticator standalone, Installer None
 swag             | Obtaining a new certificate
 swag             | Performing the following challenges:
-swag             | http-01 challenge for kibana2.lophi.us
+swag             | http-01 challenge for kibana.lophi.us
 swag             | Waiting for verification...
 swag             | Cleaning up challenges
 swag             | IMPORTANT NOTES:
@@ -235,7 +235,7 @@ docker-compose -f docker-compose.production.yml up -d
 
 ## Step 6
 
-Visit your deployment of `elk-tls-docker` by visiting `https://notkibana.lophi.us` (or whatever your domain name is).
+Visit your deployment of `elk-tls-docker` by visiting `https://kibana.lophi.us` (or whatever your domain name is).
 
 > You may receive a `502 Bad Gateway` at first but in a few minutes once the Kibana container is fully started you should be redirected to the login page.
 
