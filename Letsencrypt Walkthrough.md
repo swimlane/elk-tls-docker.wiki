@@ -58,16 +58,16 @@ FILEBEAT_DIR=/usr/share/filebeat
 STAGING=false
 
 # swag Configuration
-DOMAIN=lophi.us
+DOMAIN=company.us
 SUBFOLDER=kibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
-EMAIL=email@lophi.us
+EMAIL=email@company.us
 TIMEZONE=America/Chicago
 ```
 
 ### Subdomain
 
-If you are wanting to access Kibana at `https://kibana.lophi.us` then you will need to specify the `SUBDOMAIN` variable in your `.env` file.
+If you are wanting to access Kibana at `https://kibana.company.us` then you will need to specify the `SUBDOMAIN` variable in your `.env` file.
 
 > You can see the sample subdomain conf file [here](https://github.com/swimlane/elk-tls-docker/blob/master/swag/nginx/proxy-confs/kibana.subdomain.conf.sample).
 
@@ -96,10 +96,10 @@ FILEBEAT_DIR=/usr/share/filebeat
 STAGING=false
 
 # swag Configuration
-DOMAIN=lophi.us
+DOMAIN=company.us
 SUBDOMAIN=kibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
-EMAIL=email@lophi.us
+EMAIL=email@company.us
 TIMEZONE=America/Chicago
 ```
 
@@ -132,11 +132,11 @@ FILEBEAT_DIR=/usr/share/filebeat
 STAGING=false
 
 # swag Configuration
-DOMAIN=lophi.us
+DOMAIN=company.us
 SUBDOMAIN=kibana
 #SUBFOLDER=notkibana
 # NOTE: You should have either the SUBDOMAIN or SUBFOLDER variable
-EMAIL=email@lophi.us
+EMAIL=email@company.us
 TIMEZONE=America/Chicago
 ```
 
@@ -184,9 +184,9 @@ swag             | Waiting for verification...
 swag             | Cleaning up challenges
 swag             | IMPORTANT NOTES:
 swag             |  - Congratulations! Your certificate and chain have been saved at:
-swag             |    /etc/letsencrypt/live/lophi.us/fullchain.pem
+swag             |    /etc/letsencrypt/live/company.us/fullchain.pem
 swag             |    Your key file has been saved at:
-swag             |    /etc/letsencrypt/live/lophi.us/privkey.pem
+swag             |    /etc/letsencrypt/live/company.us/privkey.pem
 swag             |    Your cert will expire on 2021-02-04. To obtain a new or tweaked
 swag             |    version of this certificate in the future, simply run certbot
 swag             |    again. To non-interactively renew *all* of your certificates, run
@@ -235,7 +235,7 @@ docker-compose -f docker-compose.production.yml up -d
 
 ## Step 6
 
-Visit your deployment of `elk-tls-docker` by visiting `https://kibana.lophi.us` (or whatever your domain name is).
+Visit your deployment of `elk-tls-docker` by visiting `https://kibana.company.us` (or whatever your domain name is).
 
 > You may receive a `502 Bad Gateway` at first but in a few minutes once the Kibana container is fully started you should be redirected to the login page.
 

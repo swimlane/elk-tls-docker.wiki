@@ -32,9 +32,9 @@ In order to use `swag` we must also ensure we have the correct variables in our 
 Ensure you have defined the following variables in our `.env`:
 
 ```bash
-DOMAIN=mydomain.com
+DOMAIN=company.us
 SUBDOMAIN=kibana
-EMAIL=email@email.com
+EMAIL=email@company.us
 TIMEZONE=America/Chicago
 ```
 
@@ -55,7 +55,7 @@ There are a few steps that must be taken in order to get LetsEncrypt certificate
 You should now be able to access Kibana at your domain by going to your browser and entering:
 
 ```bash
-https://kibana.mydomain.com
+https://kibana.company.us
 ```
 
 ## Feedback
