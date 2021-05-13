@@ -81,12 +81,48 @@ That's it - well it's a pain in the butt and took awhile to figure this out but 
 
 You should have the following files in your [secrets](secrets) directory:
 
-* elastic-certificates.p12
-* elastic-stack-ca.p12
-* instance.crt
-* instance.key
-* logstash.pem
-
-Additionally, when you are done you will also have another file as well:
-
-* elasticsearch.keystore
+```
+📦secrets
+ ┣ 📂certificate_authority
+ ┃ ┣ 📂ca
+ ┃ ┃ ┣ 📜ca.crt
+ ┃ ┃ ┗ 📜ca.key
+ ┃ ┣ 📜ca.zip
+ ┃ ┗ 📜elastic-stack-ca.p12
+ ┣ 📂certificates
+ ┃ ┣ 📂elasticsearch
+ ┃ ┃ ┣ 📜elasticsearch.crt
+ ┃ ┃ ┗ 📜elasticsearch.key
+ ┃ ┣ 📂filebeat
+ ┃ ┃ ┣ 📜filebeat.crt
+ ┃ ┃ ┗ 📜filebeat.key
+ ┃ ┣ 📂kibana
+ ┃ ┃ ┣ 📜kibana.crt
+ ┃ ┃ ┗ 📜kibana.key
+ ┃ ┣ 📂logstash
+ ┃ ┃ ┣ 📜logstash.crt
+ ┃ ┃ ┣ 📜logstash.key
+ ┃ ┃ ┗ 📜logstash.pkcs8.key
+ ┃ ┣ 📂metricbeat
+ ┃ ┃ ┣ 📜metricbeat.crt
+ ┃ ┃ ┗ 📜metricbeat.key
+ ┃ ┗ 📂packetbeat
+ ┃ ┃ ┣ 📜packetbeat.crt
+ ┃ ┃ ┗ 📜packetbeat.key
+ ┣ 📂keystores
+ ┃ ┣ 📂elasticsearch
+ ┃ ┃ ┗ 📜elasticsearch.p12
+ ┃ ┣ 📂filebeat
+ ┃ ┃ ┗ 📜filebeat.p12
+ ┃ ┣ 📂kibana
+ ┃ ┃ ┗ 📜kibana.p12
+ ┃ ┣ 📂logstash
+ ┃ ┃ ┗ 📜logstash.p12
+ ┃ ┣ 📂metricbeat
+ ┃ ┃ ┗ 📜metricbeat.p12
+ ┃ ┗ 📂packetbeat
+ ┃ ┃ ┗ 📜packetbeat.p12
+ ┣ 📜bundle.zip
+ ┣ 📜cert_keystores.zip
+ ┗ 📜elasticsearch.keystore
+```

@@ -12,6 +12,9 @@ The initial directory structure will look like the following:
  ┃ ┣ 📜modify_index_mappings.py
  ┃ ┣ 📜send_data_to_filebeat.py
  ┃ ┗ 📜send_document_to_elasticsearch.py
+ ┣ 📂elastic-agent
+ ┃ ┣ 📜install.py
+ ┃ ┗ 📜Dockerfile
  ┣ 📂elasticsearch
  ┃ ┣ 📂config
  ┃ ┃ ┗ 📜elasticsearch.yml
@@ -26,9 +29,11 @@ The initial directory structure will look like the following:
  ┃ ┗ 📜Dockerfile
  ┣ 📂logstash
  ┃ ┣ 📂config
- ┃ ┃ ┗ 📜logstash.yml
+ ┃ ┃ ┣ logstash.yml
+ ┃ ┃ ┗ pipelines.yml
  ┃ ┣ 📂pipeline
- ┃ ┃ ┗ 📜logstash.conf
+ ┃ ┃ ┣ 📜logstash.conf
+ ┃ ┃ ┗ 📜metricbeat.conf
  ┃ ┗ 📜Dockerfile
  ┣ 📂packetbeat
  ┃ ┣ 📂config
@@ -52,6 +57,18 @@ The initial directory structure will look like the following:
 Within each folder named after an Elastic service there is a provided `Dockerfile`.  This file is used (and directly pointed to this file) in the `docker-compose.yml` file.  By default this file contains only a reference to the specific elasticsearch version you specified in the `.env` file you created.
 
 > Please see the [Environment Variables](Environment%20Variables) page for details about `.env` settings.
+
+# elastic-agent
+
+The `elastic-agent` folder contains the following:
+
+```
+📦elastic-agent
+ ┣ 📜Dockerfile
+ ┗ 📜install.py
+```
+
+The `Dockerfile` will create an Ubuntu 20.04 container and copy the `install.py` file into the container.  When the container runs then it will run the `install.py` script which does all the setting up and installing of the Elastic Agent.
 
 # elasticsearch
 
@@ -120,18 +137,22 @@ Finally, in order to use certain features in Kibana like their `Security` servic
 The `logstash` folder contains the following:
 
 ```
-┣ 📂logstash
- ┃ ┣ 📂config
- ┃ ┃ ┗ 📜logstash.yml
- ┃ ┣ 📂pipeline
- ┃ ┃ ┗ 📜logstash.conf
- ┃ ┗ 📜Dockerfile
+📦logstash
+ ┣ 📂config
+ ┃ ┣ 📜logstash.yml
+ ┃ ┗ 📜pipelines.yml
+ ┣ 📂pipeline
+ ┃ ┣ 📜logstash.conf
+ ┃ ┗ 📜metricbeat.conf
+ ┗ 📜Dockerfile
 ```
 
-The `logtash` has additional settings that the previous services have not had.  We have two different configuration files:
+The `logtash` has additional settings that the previous services have not had.  We have four different configuration files:
 
 * logstash.yml
+* pipelines.yml
 * logstash.conf
+* metricbeat.conf
 
 The `logstash.yml` file contains traditional settings we have seen from the other services.  We have certificates and we are also specifying the path of our `logstash.conf` file which defines our logstash `pipelines`.  
 
@@ -159,6 +180,19 @@ output {
     }
 }
 ```
+
+## metricbeat
+
+The `metricbeat` folder contains the following:
+
+```
+📦metricbeat
+ ┣ 📂config
+ ┃ ┗ 📜metricbeat.yml
+ ┗ 📜Dockerfile
+```
+
+`metricbeat` will collect metrics about each running container and pass them along to `logstash` which then proceeds to add them to `elasticsearch`. Additionally the `metricbeat` container will install all pre-built dashboards onto Kibana.
 
 ## packetbeat
 
